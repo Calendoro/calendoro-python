@@ -5553,6 +5553,7 @@ ImportsRunDtoCounts = TypedDict("ImportsRunDtoCounts", {
     "schedules": "Required[int]",
     "bookings": "Required[int]",
     "contacts": "Required[int]",
+    "users": "Required[int]",
     "routingForms": "Required[int]",
     "webhooks": "Required[int]",
     "linkAliases": "Required[int]",
@@ -5562,7 +5563,7 @@ ImportsRunDtoCounts = TypedDict("ImportsRunDtoCounts", {
 })
 
 ImportsRunDtoMappingItem = TypedDict("ImportsRunDtoMappingItem", {
-    "kind": "Required[Literal[\"schedule\", \"event_type\", \"booking\", \"contact\", \"link_alias\"]]",
+    "kind": "Required[Literal[\"schedule\", \"event_type\", \"booking\", \"contact\", \"link_alias\", \"user\", \"routing_form\", \"webhook\"]]",
     "sourceId": "Required[str]",
     "targetId": "Required[Optional[str]]",
     "sourceUrl": "Required[Optional[str]]",
@@ -5615,6 +5616,8 @@ ImportsV2RequestOptions = TypedDict("ImportsV2RequestOptions", {
     "notify": "NotRequired[bool]",
     "fireWebhooks": "NotRequired[bool]",
     "createLinkAliases": "NotRequired[bool]",
+    "businessIds": "NotRequired[list[str]]",
+    "userMatch": "NotRequired[Literal[\"email\"]]",
 })
 
 ImportsV2StartDto = TypedDict("ImportsV2StartDto", {
