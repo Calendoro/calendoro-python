@@ -81,7 +81,7 @@ class BaseClient:
         *,
         oauth_token: Optional[str] = None,
         session_token: Optional[str] = None,
-        base_url: str = "https://api.calendoro.app",
+        base_url: str = "https://api.calendoro.com",
         timeout: float = 30.0,
         max_retries: int = 2,
     ) -> None:

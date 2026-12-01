@@ -8,7 +8,7 @@ AccountsAddSecondaryEmailRequest = TypedDict("AccountsAddSecondaryEmailRequest",
 })
 
 AccountsChangeEmailRequest = TypedDict("AccountsChangeEmailRequest", {
-    "password": "Required[str]",
+    "password": "NotRequired[str]",
     "newEmail": "Required[str]",
 })
 
@@ -68,7 +68,7 @@ AccountsOrgSecurity2 = TypedDict("AccountsOrgSecurity2", {
 })
 
 AccountsPasswordRequest = TypedDict("AccountsPasswordRequest", {
-    "password": "Required[str]",
+    "password": "NotRequired[str]",
 })
 
 AccountsRecoveryCodesDto = TypedDict("AccountsRecoveryCodesDto", {
@@ -147,11 +147,11 @@ AccountsTokenRequest = TypedDict("AccountsTokenRequest", {
 
 AccountsTransferOwnershipRequest = TypedDict("AccountsTransferOwnershipRequest", {
     "userId": "Required[str]",
-    "password": "Required[str]",
+    "password": "NotRequired[str]",
 })
 
 AccountsTwoFactorDisableRequest = TypedDict("AccountsTwoFactorDisableRequest", {
-    "password": "Required[str]",
+    "password": "NotRequired[str]",
     "code": "Required[str]",
 })
 
@@ -980,21 +980,15 @@ AppsGiphySearchResponse = TypedDict("AppsGiphySearchResponse", {
 AppsHookDto = TypedDict("AppsHookDto", {
     "id": "Required[str]",
     "targetUrl": "Required[str]",
-    "event": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\"]]",
+    "event": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\", \"booking.updated\", \"invitee.created\", \"invitee.updated\", \"event_type.created\", \"event_type.updated\", \"integration.connected\", \"integration.disconnected\", \"integration.sync_failed\", \"routing.resolved\", \"booking.requested\", \"booking.rejected\", \"booking.paid\", \"meeting.started\", \"meeting.ended\", \"poll.created\", \"poll.response\", \"poll.finalized\", \"recording.ready\", \"transcript.ready\", \"out_of_office.created\", \"out_of_office.updated\", \"out_of_office.deleted\", \"booking.payment_initiated\", \"routing.no_booking\", \"routing.wrong_assignment\", \"integration.delegation_failed\", \"meeting.host_no_show\", \"meeting.guest_no_show\", \"booking.no_show_cleared\", \"event_type.deleted\", \"meeting_recap.created\", \"meeting_recap.updated\", \"meeting_recap.deleted\", \"contact.created\", \"contact.updated\", \"contact.deleted\", \"import.completed\", \"import.failed\", \"booking.starting_soon\", \"occurrence.cancelled\", \"seats.changed\", \"external_event.upserted\", \"external_event.deleted\"]]",
     "createdAt": "Required[str]",
 })
 
 AppsHookEnvelopeDto = TypedDict("AppsHookEnvelopeDto", {
     "id": "Required[str]",
-    "type": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\"]]",
+    "type": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\", \"booking.updated\", \"invitee.created\", \"invitee.updated\", \"event_type.created\", \"event_type.updated\", \"integration.connected\", \"integration.disconnected\", \"integration.sync_failed\", \"routing.resolved\", \"booking.requested\", \"booking.rejected\", \"booking.paid\", \"meeting.started\", \"meeting.ended\", \"poll.created\", \"poll.response\", \"poll.finalized\", \"recording.ready\", \"transcript.ready\", \"out_of_office.created\", \"out_of_office.updated\", \"out_of_office.deleted\", \"booking.payment_initiated\", \"routing.no_booking\", \"routing.wrong_assignment\", \"integration.delegation_failed\", \"meeting.host_no_show\", \"meeting.guest_no_show\", \"booking.no_show_cleared\", \"event_type.deleted\", \"meeting_recap.created\", \"meeting_recap.updated\", \"meeting_recap.deleted\", \"contact.created\", \"contact.updated\", \"contact.deleted\", \"import.completed\", \"import.failed\", \"booking.starting_soon\", \"occurrence.cancelled\", \"seats.changed\", \"external_event.upserted\", \"external_event.deleted\"]]",
     "createdAt": "Required[str]",
-    "data": "Required[AppsHookEnvelopeDtoData]",
-})
-
-AppsHookEnvelopeDtoData = TypedDict("AppsHookEnvelopeDtoData", {
-    "booking": "Required[BookingDto]",
-    "previousStartAt": "Required[Optional[str]]",
-    "cancelledBy": "Required[Optional[Literal[\"host\", \"invitee\", \"system\"]]]",
+    "data": "Required[dict[str, Any]]",
 })
 
 AppsHookSamplesResponse = TypedDict("AppsHookSamplesResponse", {
@@ -1071,6 +1065,11 @@ AppsPutWeatherRequest = TypedDict("AppsPutWeatherRequest", {
     "units": "Required[Literal[\"celsius\", \"fahrenheit\"]]",
 })
 
+AppsSearchContactsResponse = TypedDict("AppsSearchContactsResponse", {
+    "data": "Required[list[ContactsContactDto]]",
+    "nextCursor": "NotRequired[Optional[str]]",
+})
+
 AppsSlackChannelOptionDto = TypedDict("AppsSlackChannelOptionDto", {
     "id": "Required[str]",
     "name": "Required[str]",
@@ -1103,15 +1102,16 @@ AppsSlackListInstallsResponse = TypedDict("AppsSlackListInstallsResponse", {
 
 AppsSubscribeHookRequest = TypedDict("AppsSubscribeHookRequest", {
     "targetUrl": "Required[str]",
-    "event": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\"]]",
+    "event": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\", \"booking.updated\", \"invitee.created\", \"invitee.updated\", \"event_type.created\", \"event_type.updated\", \"integration.connected\", \"integration.disconnected\", \"integration.sync_failed\", \"routing.resolved\", \"booking.requested\", \"booking.rejected\", \"booking.paid\", \"meeting.started\", \"meeting.ended\", \"poll.created\", \"poll.response\", \"poll.finalized\", \"recording.ready\", \"transcript.ready\", \"out_of_office.created\", \"out_of_office.updated\", \"out_of_office.deleted\", \"booking.payment_initiated\", \"routing.no_booking\", \"routing.wrong_assignment\", \"integration.delegation_failed\", \"meeting.host_no_show\", \"meeting.guest_no_show\", \"booking.no_show_cleared\", \"event_type.deleted\", \"meeting_recap.created\", \"meeting_recap.updated\", \"meeting_recap.deleted\", \"contact.created\", \"contact.updated\", \"contact.deleted\", \"import.completed\", \"import.failed\", \"booking.starting_soon\", \"occurrence.cancelled\", \"seats.changed\", \"external_event.upserted\", \"external_event.deleted\"]]",
 })
 
 AppsSubscribedHookDto = TypedDict("AppsSubscribedHookDto", {
     "id": "Required[str]",
     "targetUrl": "Required[str]",
-    "event": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\"]]",
+    "event": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\", \"booking.updated\", \"invitee.created\", \"invitee.updated\", \"event_type.created\", \"event_type.updated\", \"integration.connected\", \"integration.disconnected\", \"integration.sync_failed\", \"routing.resolved\", \"booking.requested\", \"booking.rejected\", \"booking.paid\", \"meeting.started\", \"meeting.ended\", \"poll.created\", \"poll.response\", \"poll.finalized\", \"recording.ready\", \"transcript.ready\", \"out_of_office.created\", \"out_of_office.updated\", \"out_of_office.deleted\", \"booking.payment_initiated\", \"routing.no_booking\", \"routing.wrong_assignment\", \"integration.delegation_failed\", \"meeting.host_no_show\", \"meeting.guest_no_show\", \"booking.no_show_cleared\", \"event_type.deleted\", \"meeting_recap.created\", \"meeting_recap.updated\", \"meeting_recap.deleted\", \"contact.created\", \"contact.updated\", \"contact.deleted\", \"import.completed\", \"import.failed\", \"booking.starting_soon\", \"occurrence.cancelled\", \"seats.changed\", \"external_event.upserted\", \"external_event.deleted\"]]",
     "createdAt": "Required[str]",
     "secret": "Required[str]",
+    "expiresAt": "Required[Any]",
 })
 
 AppsTrackingDto = TypedDict("AppsTrackingDto", {
@@ -1277,6 +1277,9 @@ BookingDto = TypedDict("BookingDto", {
     "endAt": "Required[str]",
     "timeZone": "Required[str]",
     "invitee": "Required[BookingDtoInvitee]",
+    "externalId": "Required[Optional[str]]",
+    "metadata": "Required[dict[str, Any]]",
+    "rsvpStatus": "Required[Literal[\"going\", \"interested\"]]",
     "answers": "Required[dict[str, str]]",
     "answerFiles": "NotRequired[dict[str, str]]",
     "location": "Required[Optional[Any]]",
@@ -1295,6 +1298,7 @@ BookingDto = TypedDict("BookingDto", {
 BookingDtoInvitee = TypedDict("BookingDtoInvitee", {
     "name": "Required[str]",
     "email": "Required[str]",
+    "externalId": "NotRequired[str]",
 })
 
 BookingDtoRescheduleRequest = TypedDict("BookingDtoRescheduleRequest", {
@@ -1500,6 +1504,32 @@ CalendarConnectionDtoCalendarsItem = TypedDict("CalendarConnectionDtoCalendarsIt
     "name": "Required[str]",
     "primary": "Required[bool]",
     "timeZone": "Required[Optional[str]]",
+})
+
+CalendarFeedCreateRequest = TypedDict("CalendarFeedCreateRequest", {
+    "scope": "Required[Literal[\"user\", \"organization\", \"event_type\"]]",
+    "eventTypeIds": "NotRequired[list[str]]",
+    "includeExternal": "NotRequired[bool]",
+    "pastDays": "NotRequired[int]",
+    "futureDays": "NotRequired[int]",
+})
+
+CalendarFeedDto = TypedDict("CalendarFeedDto", {
+    "id": "Required[str]",
+    "url": "Required[Optional[str]]",
+    "scope": "Required[Literal[\"user\", \"organization\", \"event_type\"]]",
+    "eventTypeIds": "Required[list[str]]",
+    "includeExternal": "Required[bool]",
+    "pastDays": "Required[int]",
+    "futureDays": "Required[int]",
+    "createdAt": "Required[str]",
+    "rotatedAt": "Required[Optional[str]]",
+    "lastFetchedAt": "Required[Optional[str]]",
+})
+
+CalendarFeedsListResponse = TypedDict("CalendarFeedsListResponse", {
+    "data": "Required[list[CalendarFeedDto]]",
+    "nextCursor": "NotRequired[Optional[str]]",
 })
 
 CalsyncAddSmartMeetingRequest = TypedDict("CalsyncAddSmartMeetingRequest", {
@@ -2397,6 +2427,10 @@ ChannelsVisitorSignalsDto = TypedDict("ChannelsVisitorSignalsDto", {
     "emailCompany": "Required[Optional[str]]",
 })
 
+ClaimParams = TypedDict("ClaimParams", {
+    "token": "Required[str]",
+})
+
 CommerceAddClassSessionsRequest = TypedDict("CommerceAddClassSessionsRequest", {
     "startAt": "Required[str]",
     "timeZone": "Required[str]",
@@ -2449,7 +2483,7 @@ CommerceClaimOfferRequest = TypedDict("CommerceClaimOfferRequest", {
 
 CommerceClassBookRequest = TypedDict("CommerceClassBookRequest", {
     "timeZone": "Required[str]",
-    "invitee": "Required[CreateBookingRequestInvitee]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
@@ -2619,7 +2653,7 @@ CommerceEstimateDtoLinesItem = TypedDict("CommerceEstimateDtoLinesItem", {
 
 CommerceEventBookRequest = TypedDict("CommerceEventBookRequest", {
     "timeZone": "Required[str]",
-    "invitee": "Required[CreateBookingRequestInvitee]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
@@ -2834,7 +2868,7 @@ CommerceMultiBookRequest = TypedDict("CommerceMultiBookRequest", {
     "startAt": "Required[str]",
     "startAts": "NotRequired[list[str]]",
     "timeZone": "Required[str]",
-    "invitee": "Required[Ideas2CreateRelayRequestParticipantsItem]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "phone": "NotRequired[str]",
     "locale": "NotRequired[Literal[\"en\", \"es\", \"fr\", \"de\", \"pt\", \"ja\", \"it\", \"nl\", \"pl\", \"sv\", \"da\", \"nb\", \"fi\", \"ru\", \"uk\", \"tr\", \"ar\", \"he\", \"ko\", \"zh-CN\", \"zh-TW\", \"cs\", \"sk\", \"hu\", \"ro\", \"bg\", \"el\", \"hr\", \"sr\", \"sl\", \"lt\", \"lv\", \"et\", \"vi\", \"th\", \"id\", \"ms\", \"hi\", \"bn\", \"fa\", \"ca\", \"fil\", \"sw\"]]",
     "trust": "NotRequired[PublicCreateBookingRequestTrust]",
@@ -3074,7 +3108,7 @@ CommerceRespondEstimateResponse = TypedDict("CommerceRespondEstimateResponse", {
 
 CommerceServiceBookRequest = TypedDict("CommerceServiceBookRequest", {
     "timeZone": "Required[str]",
-    "invitee": "Required[CreateBookingRequestInvitee]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
@@ -3666,6 +3700,10 @@ CreateBookingRequest = TypedDict("CreateBookingRequest", {
     "timeZone": "Required[str]",
     "invitee": "Required[CreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
+    "externalId": "NotRequired[str]",
+    "metadata": "NotRequired[dict[str, Any]]",
+    "notifications": "NotRequired[Literal[\"default\", \"none\"]]",
+    "rsvpStatus": "NotRequired[Literal[\"going\", \"interested\"]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
     "location": "NotRequired[CreateBookingRequestLocation]",
@@ -3676,7 +3714,8 @@ CreateBookingRequest = TypedDict("CreateBookingRequest", {
 
 CreateBookingRequestInvitee = TypedDict("CreateBookingRequestInvitee", {
     "name": "Required[str]",
-    "email": "Required[str]",
+    "email": "NotRequired[str]",
+    "externalId": "NotRequired[str]",
 })
 
 CreateBookingRequestLocation = TypedDict("CreateBookingRequestLocation", {
@@ -3708,6 +3747,8 @@ CreateEventTypeRequest = TypedDict("CreateEventTypeRequest", {
     "recurrence": "NotRequired[Optional[EventTypeRecurrenceDto2]]",
     "roundRobin": "NotRequired[Optional[RoundRobinSettingsDto2]]",
     "settings": "NotRequired[EventTypeSettingsDto2]",
+    "externalId": "NotRequired[Optional[str]]",
+    "metadata": "NotRequired[dict[str, Any]]",
 })
 
 CreateEventTypeRequestLocation = TypedDict("CreateEventTypeRequestLocation", {
@@ -3855,7 +3896,7 @@ CreateSsoConnectionResponseSp = TypedDict("CreateSsoConnectionResponseSp", {
 CreateTeamPublicBookingRequest = TypedDict("CreateTeamPublicBookingRequest", {
     "startAt": "Required[str]",
     "timeZone": "Required[str]",
-    "invitee": "Required[CreateBookingRequestInvitee]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
@@ -3879,8 +3920,10 @@ CreateWebhookRequest = TypedDict("CreateWebhookRequest", {
     "payloadTemplate": "NotRequired[Optional[str]]",
     "customHeaders": "NotRequired[dict[str, str]]",
     "version": "NotRequired[Literal[\"1\", \"2\"]]",
+    "payloadFormat": "NotRequired[Literal[\"calendoro\", \"calendly_v2\", \"calcom_v2\"]]",
     "userIds": "NotRequired[list[str]]",
     "teamIds": "NotRequired[list[str]]",
+    "startingSoonOffsetsMinutes": "NotRequired[list[int]]",
 })
 
 CrmAttachGreenhouseLinkResponse = TypedDict("CrmAttachGreenhouseLinkResponse", {
@@ -4017,6 +4060,61 @@ CrmUpdateConnectionRequest = TypedDict("CrmUpdateConnectionRequest", {
     "syncTeamIds": "NotRequired[list[str]]",
 })
 
+CrosslyCancelOccurrenceRequest = TypedDict("CrosslyCancelOccurrenceRequest", {
+    "reason": "NotRequired[str]",
+    "notify": "NotRequired[bool]",
+})
+
+CrosslyCancelOccurrenceResponse = TypedDict("CrosslyCancelOccurrenceResponse", {
+    "occurrenceId": "Required[str]",
+    "startAt": "Required[str]",
+    "endAt": "Required[str]",
+    "seatsLeft": "Required[int]",
+    "cancelled": "Required[bool]",
+    "cancelledBookings": "Required[int]",
+})
+
+CrosslyExternalEventDto = TypedDict("CrosslyExternalEventDto", {
+    "externalId": "Required[str]",
+    "title": "Required[str]",
+    "startAt": "Required[str]",
+    "endAt": "Required[Optional[str]]",
+    "allDay": "Required[bool]",
+    "status": "Required[Literal[\"confirmed\", \"cancelled\"]]",
+    "url": "Required[Optional[str]]",
+    "kind": "Required[Optional[str]]",
+    "blocksAvailability": "Required[bool]",
+})
+
+CrosslyExternalEventRequest = TypedDict("CrosslyExternalEventRequest", {
+    "title": "Required[str]",
+    "startAt": "Required[str]",
+    "endAt": "Required[Optional[str]]",
+    "allDay": "Required[bool]",
+    "status": "Required[Literal[\"confirmed\", \"cancelled\"]]",
+    "url": "NotRequired[str]",
+    "kind": "NotRequired[str]",
+    "blocksAvailability": "NotRequired[bool]",
+})
+
+CrosslyListExternalEventsResponse = TypedDict("CrosslyListExternalEventsResponse", {
+    "data": "Required[list[CrosslyExternalEventDto]]",
+    "nextCursor": "NotRequired[Optional[str]]",
+})
+
+CrosslyListOccurrencesResponse = TypedDict("CrosslyListOccurrencesResponse", {
+    "data": "Required[list[CrosslyOccurrenceDto]]",
+    "nextCursor": "NotRequired[Optional[str]]",
+})
+
+CrosslyOccurrenceDto = TypedDict("CrosslyOccurrenceDto", {
+    "occurrenceId": "Required[str]",
+    "startAt": "Required[str]",
+    "endAt": "Required[str]",
+    "seatsLeft": "Required[int]",
+    "cancelled": "Required[bool]",
+})
+
 DeveloperAuthorizedAppDto = TypedDict("DeveloperAuthorizedAppDto", {
     "appId": "Required[str]",
     "name": "Required[str]",
@@ -4061,6 +4159,7 @@ DeveloperCreateOAuthAppRequest = TypedDict("DeveloperCreateOAuthAppRequest", {
     "type": "Required[Literal[\"confidential\", \"public\"]]",
     "redirectUris": "Required[list[str]]",
     "scopes": "Required[list[str]]",
+    "platformTenants": "NotRequired[bool]",
 })
 
 DeveloperCreateOAuthAppResponse = TypedDict("DeveloperCreateOAuthAppResponse", {
@@ -4097,6 +4196,7 @@ DeveloperOAuthAppDto = TypedDict("DeveloperOAuthAppDto", {
     "type": "Required[Literal[\"confidential\", \"public\"]]",
     "redirectUris": "Required[list[str]]",
     "scopes": "Required[list[str]]",
+    "platformTenants": "Required[bool]",
     "createdAt": "Required[str]",
 })
 
@@ -4114,7 +4214,7 @@ DeveloperRequestLogDto2 = TypedDict("DeveloperRequestLogDto2", {
 })
 
 DeveloperTriggerEventRequest = TypedDict("DeveloperTriggerEventRequest", {
-    "type": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\", \"booking.updated\", \"invitee.created\", \"invitee.updated\", \"event_type.created\", \"event_type.updated\", \"integration.connected\", \"integration.disconnected\", \"integration.sync_failed\", \"routing.resolved\", \"booking.requested\", \"booking.rejected\", \"booking.paid\", \"meeting.started\", \"meeting.ended\", \"poll.created\", \"poll.response\", \"poll.finalized\", \"recording.ready\", \"transcript.ready\", \"out_of_office.created\", \"out_of_office.updated\", \"out_of_office.deleted\", \"booking.payment_initiated\", \"routing.no_booking\", \"routing.wrong_assignment\", \"integration.delegation_failed\", \"meeting.host_no_show\", \"meeting.guest_no_show\", \"booking.no_show_cleared\", \"event_type.deleted\", \"meeting_recap.created\", \"meeting_recap.updated\", \"meeting_recap.deleted\", \"contact.created\", \"contact.updated\", \"contact.deleted\"]]",
+    "type": "Required[Literal[\"booking.created\", \"booking.confirmed\", \"booking.rescheduled\", \"booking.cancelled\", \"booking.completed\", \"booking.no_show\", \"booking.updated\", \"invitee.created\", \"invitee.updated\", \"event_type.created\", \"event_type.updated\", \"integration.connected\", \"integration.disconnected\", \"integration.sync_failed\", \"routing.resolved\", \"booking.requested\", \"booking.rejected\", \"booking.paid\", \"meeting.started\", \"meeting.ended\", \"poll.created\", \"poll.response\", \"poll.finalized\", \"recording.ready\", \"transcript.ready\", \"out_of_office.created\", \"out_of_office.updated\", \"out_of_office.deleted\", \"booking.payment_initiated\", \"routing.no_booking\", \"routing.wrong_assignment\", \"integration.delegation_failed\", \"meeting.host_no_show\", \"meeting.guest_no_show\", \"booking.no_show_cleared\", \"event_type.deleted\", \"meeting_recap.created\", \"meeting_recap.updated\", \"meeting_recap.deleted\", \"contact.created\", \"contact.updated\", \"contact.deleted\", \"import.completed\", \"import.failed\", \"booking.starting_soon\", \"occurrence.cancelled\", \"seats.changed\", \"external_event.upserted\", \"external_event.deleted\"]]",
     "listenerId": "NotRequired[str]",
 })
 
@@ -4122,6 +4222,10 @@ DeveloperTriggerEventResponse = TypedDict("DeveloperTriggerEventResponse", {
     "type": "Required[str]",
     "mode": "Required[Literal[\"live\", \"test\"]]",
     "delivery": "Required[Literal[\"test_endpoints_and_listeners\", \"your_listeners_only\"]]",
+})
+
+DeveloperUpdateOAuthAppRequest = TypedDict("DeveloperUpdateOAuthAppRequest", {
+    "platformTenants": "Required[bool]",
 })
 
 DomainsBrandingDto = TypedDict("DomainsBrandingDto", {
@@ -4459,6 +4563,8 @@ EventTypeDto = TypedDict("EventTypeDto", {
     "recurrence": "Required[Optional[EventTypeRecurrenceDto]]",
     "roundRobin": "Required[Optional[RoundRobinSettingsDto]]",
     "settings": "Required[EventTypeSettingsDto]",
+    "externalId": "Required[Optional[str]]",
+    "metadata": "Required[dict[str, Any]]",
     "createdAt": "Required[str]",
     "updatedAt": "Required[str]",
 })
@@ -4546,11 +4652,21 @@ EventTypePublicSettingsDto = TypedDict("EventTypePublicSettingsDto", {
 EventTypeRecurrenceDto = TypedDict("EventTypeRecurrenceDto", {
     "frequency": "Required[Literal[\"weekly\", \"biweekly\", \"monthly\"]]",
     "maxOccurrences": "Required[int]",
+    "interval": "NotRequired[int]",
+    "until": "NotRequired[str]",
+    "count": "NotRequired[int]",
+    "byWeekday": "NotRequired[list[str]]",
+    "startAt": "NotRequired[str]",
 })
 
 EventTypeRecurrenceDto2 = TypedDict("EventTypeRecurrenceDto2", {
     "frequency": "Required[Literal[\"weekly\", \"biweekly\", \"monthly\"]]",
-    "maxOccurrences": "Required[int]",
+    "maxOccurrences": "NotRequired[int]",
+    "interval": "NotRequired[int]",
+    "until": "NotRequired[str]",
+    "count": "NotRequired[int]",
+    "byWeekday": "NotRequired[list[str]]",
+    "startAt": "NotRequired[str]",
 })
 
 EventTypeSettingsDto = TypedDict("EventTypeSettingsDto", {
@@ -4941,6 +5057,10 @@ HostopsBookOnBehalfRequest = TypedDict("HostopsBookOnBehalfRequest", {
     "timeZone": "Required[str]",
     "invitee": "Required[CreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
+    "externalId": "NotRequired[str]",
+    "metadata": "NotRequired[dict[str, Any]]",
+    "notifications": "NotRequired[Literal[\"default\", \"none\"]]",
+    "rsvpStatus": "NotRequired[Literal[\"going\", \"interested\"]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
     "location": "NotRequired[CreateBookingRequestLocation]",
@@ -5079,16 +5199,11 @@ Ideas2ContextPackDto = TypedDict("Ideas2ContextPackDto", {
 
 Ideas2CreateRelayRequest = TypedDict("Ideas2CreateRelayRequest", {
     "eventTypeId": "Required[str]",
-    "participants": "Required[list[Ideas2CreateRelayRequestParticipantsItem]]",
+    "participants": "Required[list[PublicCreateBookingRequestInvitee]]",
     "windowDays": "NotRequired[int]",
     "expiresInDays": "NotRequired[int]",
     "timeZone": "Required[str]",
     "locale": "NotRequired[str]",
-})
-
-Ideas2CreateRelayRequestParticipantsItem = TypedDict("Ideas2CreateRelayRequestParticipantsItem", {
-    "name": "Required[str]",
-    "email": "Required[str]",
 })
 
 Ideas2FairnessDto = TypedDict("Ideas2FairnessDto", {
@@ -5334,10 +5449,6 @@ IdeasNoShowRiskDtoFactorsItem = TypedDict("IdeasNoShowRiskDtoFactorsItem", {
     "value": "Required[str]",
 })
 
-IdeasPublicReceiptRequest = TypedDict("IdeasPublicReceiptRequest", {
-    "token": "Required[str]",
-})
-
 IdeasReceiptDto = TypedDict("IdeasReceiptDto", {
     "receipt": "Required[str]",
     "claims": "Required[IdeasReceiptDtoClaims]",
@@ -5428,22 +5539,40 @@ ImportsRunDto = TypedDict("ImportsRunDto", {
     "bookings": "Required[Literal[\"all\", \"upcoming\", \"none\"]]",
     "status": "Required[Literal[\"queued\", \"running\", \"succeeded\", \"failed\"]]",
     "errorCode": "Required[Optional[Literal[\"invalid_token\", \"rate_limited\", \"provider_error\", \"account_unavailable\", \"timed_out\", \"internal\"]]]",
+    "dryRun": "Required[bool]",
     "counts": "Required[ImportsRunDtoCounts]",
     "notices": "Required[list[ImportsRunDtoNoticesItem]]",
+    "mapping": "NotRequired[list[ImportsRunDtoMappingItem]]",
     "createdAt": "Required[str]",
     "finishedAt": "Required[Optional[str]]",
+    "rolledBackAt": "Required[Optional[str]]",
 })
 
 ImportsRunDtoCounts = TypedDict("ImportsRunDtoCounts", {
     "eventTypes": "Required[int]",
     "schedules": "Required[int]",
     "bookings": "Required[int]",
+    "contacts": "Required[int]",
+    "routingForms": "Required[int]",
+    "webhooks": "Required[int]",
+    "linkAliases": "Required[int]",
     "duplicates": "Required[int]",
+    "skipped": "Required[int]",
     "failed": "Required[int]",
+})
+
+ImportsRunDtoMappingItem = TypedDict("ImportsRunDtoMappingItem", {
+    "kind": "Required[Literal[\"schedule\", \"event_type\", \"booking\", \"contact\", \"link_alias\"]]",
+    "sourceId": "Required[str]",
+    "targetId": "Required[Optional[str]]",
+    "sourceUrl": "Required[Optional[str]]",
+    "aliasPath": "Required[Optional[str]]",
 })
 
 ImportsRunDtoNoticesItem = TypedDict("ImportsRunDtoNoticesItem", {
     "row": "Required[Optional[int]]",
+    "kind": "Required[str]",
+    "sourceId": "Required[Optional[str]]",
     "message": "Required[str]",
 })
 
@@ -5459,6 +5588,39 @@ ImportsUploadCsvRequest = TypedDict("ImportsUploadCsvRequest", {
     "timeZone": "Required[str]",
     "bookings": "NotRequired[Literal[\"all\", \"upcoming\"]]",
     "dayFirst": "NotRequired[bool]",
+})
+
+ImportsV2Request = TypedDict("ImportsV2Request", {
+    "source": "Required[Literal[\"calendly\", \"calcom\", \"savvycal\", \"acuity\", \"microsoft_bookings\", \"youcanbookme\"]]",
+    "credentials": "Required[ImportsV2RequestCredentials]",
+    "include": "NotRequired[list[str]]",
+    "bookings": "NotRequired[ImportsV2RequestBookings]",
+    "options": "NotRequired[ImportsV2RequestOptions]",
+})
+
+ImportsV2RequestBookings = TypedDict("ImportsV2RequestBookings", {
+    "range": "NotRequired[Literal[\"upcoming\", \"all\"]]",
+    "from": "NotRequired[str]",
+})
+
+ImportsV2RequestCredentials = TypedDict("ImportsV2RequestCredentials", {
+    "apiKey": "NotRequired[str]",
+    "userId": "NotRequired[str]",
+    "accountId": "NotRequired[str]",
+    "oauthConnectionId": "NotRequired[str]",
+})
+
+ImportsV2RequestOptions = TypedDict("ImportsV2RequestOptions", {
+    "dryRun": "NotRequired[bool]",
+    "notify": "NotRequired[bool]",
+    "fireWebhooks": "NotRequired[bool]",
+    "createLinkAliases": "NotRequired[bool]",
+})
+
+ImportsV2StartDto = TypedDict("ImportsV2StartDto", {
+    "id": "Required[str]",
+    "status": "Required[Literal[\"queued\", \"running\", \"succeeded\", \"failed\"]]",
+    "dryRun": "Required[bool]",
 })
 
 InsightsCreateWrongAssignmentRequest = TypedDict("InsightsCreateWrongAssignmentRequest", {
@@ -5686,6 +5848,42 @@ InsightsWrongAssignmentDto = TypedDict("InsightsWrongAssignmentDto", {
     "createdAt": "Required[str]",
 })
 
+LinkAliasBulkRequest = TypedDict("LinkAliasBulkRequest", {
+    "aliases": "Required[list[LinkAliasCreate2]]",
+})
+
+LinkAliasCreate2 = TypedDict("LinkAliasCreate2", {
+    "path": "Required[str]",
+    "target": "Required[ParityPatchTestsQuery]",
+    "source": "NotRequired[str]",
+    "preserveQuery": "NotRequired[bool]",
+})
+
+LinkAliasDto = TypedDict("LinkAliasDto", {
+    "id": "Required[str]",
+    "url": "Required[str]",
+    "path": "Required[str]",
+    "target": "Required[LinkAliasDtoTarget]",
+    "source": "Required[Optional[str]]",
+    "preserveQuery": "Required[bool]",
+})
+
+LinkAliasDtoTarget = TypedDict("LinkAliasDtoTarget", {
+    "eventTypeId": "Required[str]",
+})
+
+LinkAliasResolveDto = TypedDict("LinkAliasResolveDto", {
+    "username": "Required[str]",
+    "slug": "Required[str]",
+    "location": "Required[str]",
+    "params": "Required[dict[str, str]]",
+})
+
+LinkAliasesBulkResponse = TypedDict("LinkAliasesBulkResponse", {
+    "data": "Required[list[LinkAliasDto]]",
+    "nextCursor": "NotRequired[Optional[str]]",
+})
+
 LinksCreateRequest = TypedDict("LinksCreateRequest", {
     "eventTypeId": "Required[str]",
     "label": "NotRequired[str]",
@@ -5798,7 +5996,7 @@ LinksPrefillDto = TypedDict("LinksPrefillDto", {
 LinksPublicBookingRequest = TypedDict("LinksPublicBookingRequest", {
     "startAt": "Required[str]",
     "timeZone": "Required[str]",
-    "invitee": "Required[Ideas2CreateRelayRequestParticipantsItem]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "locale": "NotRequired[Literal[\"en\", \"es\", \"fr\", \"de\", \"pt\", \"ja\", \"it\", \"nl\", \"pl\", \"sv\", \"da\", \"nb\", \"fi\", \"ru\", \"uk\", \"tr\", \"ar\", \"he\", \"ko\", \"zh-CN\", \"zh-TW\", \"cs\", \"sk\", \"hu\", \"ro\", \"bg\", \"el\", \"hr\", \"sr\", \"sl\", \"lt\", \"lv\", \"et\", \"vi\", \"th\", \"id\", \"ms\", \"hi\", \"bn\", \"fa\", \"ca\", \"fil\", \"sw\"]]",
     "trust": "NotRequired[PublicCreateBookingRequestTrust]",
@@ -6063,6 +6261,8 @@ ManagedCreateTemplateRequestEventType = TypedDict("ManagedCreateTemplateRequestE
     "requiresConfirmation": "NotRequired[bool]",
     "recurrence": "NotRequired[Optional[EventTypeRecurrenceDto2]]",
     "settings": "NotRequired[EventTypeSettingsDto2]",
+    "externalId": "NotRequired[Optional[str]]",
+    "metadata": "NotRequired[dict[str, Any]]",
 })
 
 ManagedEventTypeLocksDto = TypedDict("ManagedEventTypeLocksDto", {
@@ -6922,6 +7122,10 @@ ParityPatchTestDto = TypedDict("ParityPatchTestDto", {
     "testedAt": "Required[str]",
 })
 
+ParityPatchTestsQuery = TypedDict("ParityPatchTestsQuery", {
+    "eventTypeId": "Required[str]",
+})
+
 ParityPickSpotRequest = TypedDict("ParityPickSpotRequest", {
     "token": "Required[str]",
     "spot": "Required[str]",
@@ -7132,6 +7336,10 @@ ParityTemplatePushDto = TypedDict("ParityTemplatePushDto", {
 ParityTriggerRunDto = TypedDict("ParityTriggerRunDto", {
     "assigned": "Required[int]",
     "skipped": "Required[int]",
+})
+
+ParityUnlockPageRequest = TypedDict("ParityUnlockPageRequest", {
+    "password": "Required[str]",
 })
 
 ParityUploadFileRequest = TypedDict("ParityUploadFileRequest", {
@@ -7380,6 +7588,42 @@ PaymentsRefundRequest = TypedDict("PaymentsRefundRequest", {
     "amountMinor": "NotRequired[int]",
 })
 
+PlatformCreateTenantRequest = TypedDict("PlatformCreateTenantRequest", {
+    "externalId": "Required[str]",
+    "name": "Required[str]",
+    "timeZone": "Required[str]",
+    "owner": "Required[CommercePaymentLinkCheckoutRequest]",
+})
+
+PlatformCreateTenantResponse = TypedDict("PlatformCreateTenantResponse", {
+    "accessToken": "Required[str]",
+    "refreshToken": "Required[str]",
+    "expiresIn": "Required[int]",
+    "organizationId": "Required[str]",
+    "userId": "Required[str]",
+    "claimUrl": "Required[str]",
+})
+
+PlatformListTenantsResponse = TypedDict("PlatformListTenantsResponse", {
+    "data": "Required[list[PlatformTenantDto]]",
+    "nextCursor": "NotRequired[Optional[str]]",
+})
+
+PlatformTenantDto = TypedDict("PlatformTenantDto", {
+    "organizationId": "Required[str]",
+    "externalId": "Required[str]",
+    "name": "Required[str]",
+    "ownerUserId": "Required[str]",
+    "claimed": "Required[bool]",
+    "createdAt": "Required[str]",
+})
+
+PlatformTokenPair = TypedDict("PlatformTokenPair", {
+    "accessToken": "Required[str]",
+    "refreshToken": "Required[str]",
+    "expiresIn": "Required[int]",
+})
+
 PollBestDto = TypedDict("PollBestDto", {
     "startAt": "Required[str]",
     "endAt": "Required[str]",
@@ -7548,6 +7792,9 @@ PublicBookingDto = TypedDict("PublicBookingDto", {
     "endAt": "Required[str]",
     "timeZone": "Required[str]",
     "invitee": "Required[BookingDtoInvitee]",
+    "externalId": "Required[Optional[str]]",
+    "metadata": "Required[dict[str, Any]]",
+    "rsvpStatus": "Required[Literal[\"going\", \"interested\"]]",
     "answers": "Required[dict[str, str]]",
     "answerFiles": "NotRequired[dict[str, str]]",
     "location": "Required[Optional[Any]]",
@@ -7594,7 +7841,7 @@ PublicCancelRequest = TypedDict("PublicCancelRequest", {
 PublicCreateBookingRequest = TypedDict("PublicCreateBookingRequest", {
     "startAt": "Required[str]",
     "timeZone": "Required[str]",
-    "invitee": "Required[CreateBookingRequestInvitee]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
@@ -7608,6 +7855,11 @@ PublicCreateBookingRequest = TypedDict("PublicCreateBookingRequest", {
     "pageAccess": "NotRequired[str]",
     "reservation": "NotRequired[str]",
     "dryRun": "NotRequired[bool]",
+})
+
+PublicCreateBookingRequestInvitee = TypedDict("PublicCreateBookingRequestInvitee", {
+    "name": "Required[str]",
+    "email": "Required[str]",
 })
 
 PublicCreateBookingRequestTrust = TypedDict("PublicCreateBookingRequestTrust", {
@@ -10247,7 +10499,7 @@ ServicesPriceDto = TypedDict("ServicesPriceDto", {
 ServicesPublicBookingRequest = TypedDict("ServicesPublicBookingRequest", {
     "startAt": "Required[str]",
     "timeZone": "Required[str]",
-    "invitee": "Required[CreateBookingRequestInvitee]",
+    "invitee": "Required[PublicCreateBookingRequestInvitee]",
     "answers": "NotRequired[dict[str, str]]",
     "recurrenceCount": "NotRequired[int]",
     "durationMinutes": "NotRequired[int]",
@@ -10768,6 +11020,10 @@ TrustLegalDto = TypedDict("TrustLegalDto", {
     "cookieText": "Required[str]",
     "privacyUrl": "Required[Optional[str]]",
     "privacyText": "Required[str]",
+    "cmpProvider": "NotRequired[Literal[\"builtin\", \"none\", \"cookiemunch\", \"onetrust\", \"cookiebot\", \"usercentrics\", \"didomi\", \"iubenda\", \"termly\", \"cookieyes\", \"osano\", \"consentmanager\", \"quantcast\", \"axeptio\", \"trustarc\", \"cookiefirst\", \"cookieinformation\", \"civic\"]]",
+    "cmpConfig": "NotRequired[dict[str, str]]",
+    "chatProvider": "NotRequired[Literal[\"none\", \"chatly\", \"intercom\", \"crisp\", \"tawk\", \"tidio\", \"hubspot\", \"zendesk\", \"livechat\", \"drift\", \"freshchat\", \"gorgias\", \"helpscout\", \"olark\", \"smartsupp\", \"chatwoot\"]]",
+    "chatConfig": "NotRequired[dict[str, str]]",
 })
 
 TrustLegalDto2 = TypedDict("TrustLegalDto2", {
@@ -10775,6 +11031,10 @@ TrustLegalDto2 = TypedDict("TrustLegalDto2", {
     "cookieText": "Required[str]",
     "privacyUrl": "Required[Optional[str]]",
     "privacyText": "Required[str]",
+    "cmpProvider": "NotRequired[Literal[\"builtin\", \"none\", \"cookiemunch\", \"onetrust\", \"cookiebot\", \"usercentrics\", \"didomi\", \"iubenda\", \"termly\", \"cookieyes\", \"osano\", \"consentmanager\", \"quantcast\", \"axeptio\", \"trustarc\", \"cookiefirst\", \"cookieinformation\", \"civic\"]]",
+    "cmpConfig": "NotRequired[dict[str, str]]",
+    "chatProvider": "NotRequired[Literal[\"none\", \"chatly\", \"intercom\", \"crisp\", \"tawk\", \"tidio\", \"hubspot\", \"zendesk\", \"livechat\", \"drift\", \"freshchat\", \"gorgias\", \"helpscout\", \"olark\", \"smartsupp\", \"chatwoot\"]]",
+    "chatConfig": "NotRequired[dict[str, str]]",
 })
 
 TrustListBlocklistResponse = TypedDict("TrustListBlocklistResponse", {
@@ -10815,6 +11075,10 @@ TrustPublicLegalDto = TypedDict("TrustPublicLegalDto", {
     "cookieText": "Required[str]",
     "privacyUrl": "Required[Optional[str]]",
     "privacyText": "Required[str]",
+    "cmpProvider": "NotRequired[Literal[\"builtin\", \"none\", \"cookiemunch\", \"onetrust\", \"cookiebot\", \"usercentrics\", \"didomi\", \"iubenda\", \"termly\", \"cookieyes\", \"osano\", \"consentmanager\", \"quantcast\", \"axeptio\", \"trustarc\", \"cookiefirst\", \"cookieinformation\", \"civic\"]]",
+    "cmpConfig": "NotRequired[dict[str, str]]",
+    "chatProvider": "NotRequired[Literal[\"none\", \"chatly\", \"intercom\", \"crisp\", \"tawk\", \"tidio\", \"hubspot\", \"zendesk\", \"livechat\", \"drift\", \"freshchat\", \"gorgias\", \"helpscout\", \"olark\", \"smartsupp\", \"chatwoot\"]]",
+    "chatConfig": "NotRequired[dict[str, str]]",
     "organization": "Required[str]",
 })
 
@@ -10916,6 +11180,8 @@ UpdateEventTypeRequest = TypedDict("UpdateEventTypeRequest", {
     "recurrence": "NotRequired[Optional[EventTypeRecurrenceDto2]]",
     "roundRobin": "NotRequired[Optional[RoundRobinSettingsDto2]]",
     "settings": "NotRequired[EventTypeSettingsDto2]",
+    "externalId": "NotRequired[Optional[str]]",
+    "metadata": "NotRequired[dict[str, Any]]",
 })
 
 UpdatePollRequest = TypedDict("UpdatePollRequest", {
@@ -10958,8 +11224,10 @@ UpdateWebhookRequest = TypedDict("UpdateWebhookRequest", {
     "payloadTemplate": "NotRequired[Optional[str]]",
     "customHeaders": "NotRequired[dict[str, str]]",
     "version": "NotRequired[Literal[\"1\", \"2\"]]",
+    "payloadFormat": "NotRequired[Literal[\"calendoro\", \"calendly_v2\", \"calcom_v2\"]]",
     "userIds": "NotRequired[list[str]]",
     "teamIds": "NotRequired[list[str]]",
+    "startingSoonOffsetsMinutes": "NotRequired[list[int]]",
 })
 
 UserDto = TypedDict("UserDto", {
@@ -11314,6 +11582,21 @@ WebhookBookingRescheduledEventData = TypedDict("WebhookBookingRescheduledEventDa
     "previousStartAt": "Required[str]",
 })
 
+WebhookBookingStartingSoonEvent = TypedDict("WebhookBookingStartingSoonEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"booking.starting_soon\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookBookingStartingSoonEventData]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookBookingStartingSoonEventData = TypedDict("WebhookBookingStartingSoonEventData", {
+    "booking": "Required[BookingDto]",
+    "offsetMinutes": "Required[int]",
+})
+
 WebhookBookingUpdatedEvent = TypedDict("WebhookBookingUpdatedEvent", {
     "id": "Required[str]",
     "type": "Required[Literal[\"booking.updated\"]]",
@@ -11393,8 +11676,10 @@ WebhookEndpointDto = TypedDict("WebhookEndpointDto", {
     "payloadTemplate": "Required[Optional[str]]",
     "customHeaderNames": "Required[list[str]]",
     "version": "Required[Literal[\"1\", \"2\"]]",
+    "payloadFormat": "Required[Literal[\"calendoro\", \"calendly_v2\", \"calcom_v2\"]]",
     "userIds": "Required[list[str]]",
     "teamIds": "Required[list[str]]",
+    "startingSoonOffsetsMinutes": "Required[list[int]]",
 })
 
 WebhookEventTypeCreatedEvent = TypedDict("WebhookEventTypeCreatedEvent", {
@@ -11422,6 +11707,66 @@ WebhookEventTypeUpdatedEvent = TypedDict("WebhookEventTypeUpdatedEvent", {
     "type": "Required[Literal[\"event_type.updated\"]]",
     "createdAt": "Required[str]",
     "data": "Required[EventTypeDto]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookExternalEventDeletedEvent = TypedDict("WebhookExternalEventDeletedEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"external_event.deleted\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookExternalEventUpsertedEventData]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookExternalEventUpsertedEvent = TypedDict("WebhookExternalEventUpsertedEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"external_event.upserted\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookExternalEventUpsertedEventData]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookExternalEventUpsertedEventData = TypedDict("WebhookExternalEventUpsertedEventData", {
+    "externalId": "Required[str]",
+    "title": "Required[str]",
+    "startAt": "Required[str]",
+    "endAt": "Required[Optional[str]]",
+    "allDay": "Required[bool]",
+    "status": "Required[Literal[\"confirmed\", \"cancelled\"]]",
+    "url": "Required[Optional[str]]",
+    "kind": "Required[Optional[str]]",
+    "blocksAvailability": "Required[bool]",
+})
+
+WebhookImportCompletedEvent = TypedDict("WebhookImportCompletedEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"import.completed\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookImportCompletedEventData]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookImportCompletedEventData = TypedDict("WebhookImportCompletedEventData", {
+    "id": "Required[str]",
+    "source": "Required[str]",
+    "dryRun": "Required[bool]",
+    "counts": "Required[dict[str, float]]",
+    "errorCode": "Required[Optional[str]]",
+})
+
+WebhookImportFailedEvent = TypedDict("WebhookImportFailedEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"import.failed\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookImportCompletedEventData]",
     "version": "NotRequired[Literal[\"2\"]]",
     "bookingId": "NotRequired[Optional[str]]",
     "eventTypeId": "NotRequired[Optional[str]]",
@@ -11594,6 +11939,24 @@ WebhookMeetingStartedEvent = TypedDict("WebhookMeetingStartedEvent", {
     "eventTypeId": "NotRequired[Optional[str]]",
 })
 
+WebhookOccurrenceCancelledEvent = TypedDict("WebhookOccurrenceCancelledEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"occurrence.cancelled\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookOccurrenceCancelledEventData]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookOccurrenceCancelledEventData = TypedDict("WebhookOccurrenceCancelledEventData", {
+    "eventTypeId": "Required[str]",
+    "occurrenceId": "Required[str]",
+    "startAt": "Required[str]",
+    "reason": "Required[Optional[str]]",
+    "cancelledBookings": "Required[int]",
+})
+
 WebhookOutOfOfficeCreatedEvent = TypedDict("WebhookOutOfOfficeCreatedEvent", {
     "id": "Required[str]",
     "type": "Required[Literal[\"out_of_office.created\"]]",
@@ -11755,6 +12118,22 @@ WebhookRoutingWrongAssignmentEventData = TypedDict("WebhookRoutingWrongAssignmen
     "correctHostId": "Required[Optional[str]]",
     "reason": "Required[Optional[str]]",
     "formId": "Required[Optional[str]]",
+})
+
+WebhookSeatsChangedEvent = TypedDict("WebhookSeatsChangedEvent", {
+    "id": "Required[str]",
+    "type": "Required[Literal[\"seats.changed\"]]",
+    "createdAt": "Required[str]",
+    "data": "Required[WebhookSeatsChangedEventData]",
+    "version": "NotRequired[Literal[\"2\"]]",
+    "bookingId": "NotRequired[Optional[str]]",
+    "eventTypeId": "NotRequired[Optional[str]]",
+})
+
+WebhookSeatsChangedEventData = TypedDict("WebhookSeatsChangedEventData", {
+    "eventTypeId": "Required[str]",
+    "occurrenceStartAt": "Required[str]",
+    "seatsLeft": "Required[int]",
 })
 
 WebhookSecretResponse = TypedDict("WebhookSecretResponse", {
